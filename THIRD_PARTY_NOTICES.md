@@ -3,7 +3,7 @@
 ## mattpocock/skills
 
 Mattpack bundles files from `mattpocock/skills` at commit
-`abeeaf95660ba9e8b7c753eb38f441ca707a8823`.
+`bbadaa631c37af594e5a05c9cefacd9956136b18`.
 
 The bundled `wizard` template includes the Mattpack-authorized fix in
 `patches/wizard-empty-input.patch`; this generated template is not an unmodified
