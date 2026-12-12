@@ -3,6 +3,25 @@
 ## Unreleased
 
 - Advance the bundled `mattpocock/skills` snapshot from
+  `abeeaf95660ba9e8b7c753eb38f441ca707a8823` to
+  `bbadaa631c37af594e5a05c9cefacd9956136b18`. Mattpack still resolves the exact
+  bundled commit offline. [Upstream diff](https://github.com/mattpocock/skills/compare/abeeaf95660ba9e8b7c753eb38f441ca707a8823...bbadaa631c37af594e5a05c9cefacd9956136b18).
+- Upstream rewrites the beta `chief-of-staff` skill around two jobs: delegating work to
+  background subagents and remembering what it taught in a dated wiki. The `Schedules`,
+  `Subagents`, and `Strategic View` sections are gone. Its procedures section still reads
+  exactly the same four siblings by relative path, so the reviewed dependency edge
+  `chief-of-staff -> requires: implement-spec, retro, to-spec, to-tickets` stays correct and
+  the dependency catalog is unchanged. The skill's `agents/openai.yaml` short description is
+  rewritten to match the new frontmatter description.
+- Upstream asks `domain-modeling` glossary definitions to bold other glossary terms and say
+  how the two relate, and asks `to-tickets` to write the parent issue's title before its
+  reference, dropping the previous "otherwise omit this section" condition. Both are prose
+  inside vendored skills; neither names another Matt skill, so neither gains a dependency
+  edge.
+- Upstream adds four changeset files under its own `.changeset/` directory. That directory is
+  outside the vendored whitelist, so it does not reach the bundled snapshot or the npm
+  package.
+- Advance the bundled `mattpocock/skills` snapshot from
   `4ae2317ddb22b046e26455e4f9c9b3aaaf62212d` to
   `abeeaf95660ba9e8b7c753eb38f441ca707a8823`. Mattpack still resolves the exact
   bundled commit offline. [Upstream diff](https://github.com/mattpocock/skills/compare/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d...abeeaf95660ba9e8b7c753eb38f441ca707a8823).
@@ -62,6 +81,14 @@ instead of 38. The `default`, `general`, and `full` presets are unchanged.
 
 No skill was removed, renamed, or moved, and no ownership, path, or offline
 behavior changed.
+
+The latest snapshot additionally replaces the installed bytes of
+`skills/in-progress/chief-of-staff/SKILL.md`,
+`skills/in-progress/chief-of-staff/agents/openai.yaml`,
+`skills/engineering/domain-modeling/GLOSSARY-FORMAT.md`, and
+`skills/engineering/to-tickets/SKILL.md`. The vendored
+`skills/in-progress/README.md` index also changes, but it is never installed. No
+preset, dependency, ownership, or path behavior changes with it.
 
 ## 0.1.7
 
