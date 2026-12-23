@@ -20,6 +20,11 @@ const bash = process.platform === "win32"
   ? path.resolve(execFileSync("git", ["--exec-path"], { encoding: "utf8" }).trim(), "../../../bin/bash.exe")
   : "bash";
 
+// The bundled upstream bytes keep a CRLF value raw, quotes and trailing carriage
+// return included. Under Git Bash on Windows that carriage return never reaches
+// _existing, so the same saved value still decodes there.
+const crlfDecodes = process.platform === "win32";
+
 interface Scenario { name: string; env: string | null; input: string; result: string | null }
 const cases: Scenario[] = [
   { name: "new file accepts Enter", env: null, input: "\n", result: "" },
@@ -28,7 +33,7 @@ const cases: Scenario[] = [
   { name: "unquoted default", env: "KEY=old\n", input: "\n", result: "old" },
   { name: "single-quoted default", env: "KEY='old'\n", input: "\n", result: "old" },
   { name: "double-quoted default", env: 'KEY="old"\n', input: "\n", result: "old" },
-  { name: "CRLF default keeps the raw value", env: 'KEY="old"\r\n', input: "\n", result: '"old"\r' },
+  { name: `CRLF default ${crlfDecodes ? "decodes the value" : "keeps the raw value"}`, env: 'KEY="old"\r\n', input: "\n", result: crlfDecodes ? "old" : '"old"\r' },
   { name: "empty default", env: 'KEY=""\n', input: "\n", result: "" },
   { name: "replace safe default", env: 'KEY="old"\n', input: "replacement\n", result: "replacement" },
   { name: "new file at EOF", env: null, input: "", result: null },

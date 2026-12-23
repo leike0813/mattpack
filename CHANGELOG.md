@@ -18,9 +18,10 @@
 - Upstream now asks for a saved `.env` value it cannot decode again instead of
   writing an empty value over it. That fix landed upstream, so the bundled
   snapshot is now an unmodified copy of the pinned commit and `upstream.lock.json`
-  lists no patch. One behavior follows from that: a `.env` file with CRLF line
-  endings is no longer decoded, and the raw text of such a value, quotes and
-  trailing carriage return included, is kept as the value.
+  lists no patch. One behavior follows from that: on POSIX a `.env` file with CRLF
+  line endings is no longer decoded, and the raw text of such a value, quotes and
+  trailing carriage return included, is kept as the value. Under Git Bash on Windows
+  the carriage return never reaches the helper, so such a value still decodes there.
 - Upstream removes the orphaned `GLOSSARY-FORMAT.md` from the `teach` skill. The
   skill itself is unchanged.
 - Advance the bundled `mattpocock/skills` snapshot from
