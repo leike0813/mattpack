@@ -33,7 +33,7 @@ npx @leike0813/mattpack@0.1.7 init --tools codex
 | `default` | `developing`<br>`dev` | 精选的日常软件开发 skill | 12 | `codebase-design (requires)`<br>`domain-modeling (requires)`<br>`grilling (requires)` | 15 |
 | `general` | — | 轻量级通用规划和 agent 工作流支持 | 5 | `grilling (requires)` | 6 |
 | `full` | — | 所有已推广的稳定 skill | 27 | — | 27 |
-| `beta-only` | `in-progress` | 所有 beta root 以及所需的 stable 依赖 | 8 | `code-review (requires)`<br>`codebase-design (requires)`<br>`grilling (requires)`<br>`implement-spec (requires)`<br>`retro (requires)`<br>`setup-matt-pocock-skills (setupCompanion)`<br>`tdd (requires)`<br>`to-spec (requires)`<br>`to-tickets (requires)`<br>`writing-for-agents (requires)` | 18 |
+| `beta-only` | `in-progress` | 所有 beta root 以及所需的 stable 依赖 | 9 | `code-review (requires)`<br>`codebase-design (requires)`<br>`grilling (requires)`<br>`implement-spec (requires)`<br>`retro (requires)`<br>`setup-matt-pocock-skills (setupCompanion)`<br>`tdd (requires)`<br>`to-spec (requires)`<br>`to-tickets (requires)`<br>`writing-for-agents (requires)` | 19 |
 | `everything` | `beta`<br>`experimental` | 所有已推广、in-progress 和 misc skill | 39 | — | 39 |
 
 Preset 选择 root。可以通过 `--skills <逗号分隔的 id>` 或交互式 skill catalog 添加单独的 root。Mattpack 会递归加入声明为 `requires` 和 `setupCompanion` 的 skill，说明每个新增 skill 的原因，去重结果，并拒绝缺失节点或循环依赖。`beta-only` 的 root 只来自 beta，但仍可能加入 stable 依赖。只有在接受安装结果可能不可用时才使用 `--no-deps`。
@@ -132,7 +132,7 @@ Mattpack 将用户意图保存到 `.mattpack/config.json`，将解析后的 hash
 
 ## 从上一版快照升级
 
-先升级 Mattpack 包，再用 `mattpack update --dry-run` 查看计划。上游将 `implement-spec`、`retro` 转为稳定 skill，新增稳定 skill `pr` 和 beta skill `chief-of-staff`，并删除 `resolving-merge-conflicts`。新 skill 随动态 preset 收录；`default` 只移除被删除的 skill，`general` 保持不变。若要在 `beta-only` 中保留晋升的两个 skill，可运行 `mattpack init beta-only --tools <你的工具> --skills implement-spec,retro --yes` 显式追加。
+先升级 Mattpack 包，再用 `mattpack update --dry-run` 查看计划。上游将 `implement-spec`、`retro` 转为稳定 skill，新增稳定 skill `pr` 和 beta skill `chief-of-staff`，并删除 `resolving-merge-conflicts`；当前快照又把 beta skill `chief-of-staff` 改名为 `ea`，新增 beta skill `perfect-docs`，并删除 misc skill `setup-pre-commit`。新 skill 随动态 preset 收录；`default` 只移除被删除的 skill，`general` 保持不变。若要在 `beta-only` 中保留晋升的两个 skill，可运行 `mattpack init beta-only --tools <你的工具> --skills implement-spec,retro --yes` 显式追加。已保存的 `chief-of-staff` 或 `setup-pre-commit` 选择会在任何写入前被拒绝：把前者改名为 `ea`，删除后者，然后重新执行 `update`。
 
 若 `.mattpack/config.json` 的 `additionalSkills` 含有 `resolving-merge-conflicts`，请先删除这一项，再重试 `update` 或交互式 `init`，并保留其他选择与配置。两个命令都会校验已保存的 root，在写入前返回 `UNKNOWN_SKILL`。
 
@@ -140,9 +140,7 @@ Skill 现在使用 `GLOSSARY.md` 和 `GLOSSARY-MAP.md`。请按项目情况重�
 
 ## 随包上游来源
 
-本版本包含 `mattpocock/skills` 的 commit `abeeaf95660ba9e8b7c753eb38f441ca707a8823`，遵循 MIT 许可证。详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。安装时复制生成后打包的完整 skill 目录；消费者命令不会执行上游脚本。
-
-快照包含 `upstream.lock.json` 记录的已审查 Mattpack 补丁：`patches/wizard-empty-input.patch`。wizard 模板在旧值无法安全解析时拒绝空输入。已有生成脚本和 `.env` 不会被自动改写；需重新生成脚本以获得修复。
+本版本包含 `mattpocock/skills` 的 commit `6634aff3416b6cd9cc6ac825ab68349096ff35eb`，遵循 MIT 许可证。详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。安装时复制生成后打包的完整 skill 目录；消费者命令不会执行上游脚本。
 
 [OpenSpec](https://github.com/Fission-AI/OpenSpec) 固定在 `references/OpenSpec`，仅作为开发阶段的设计参考。它不是运行时依赖，也不会包含在 npm 包中。
 

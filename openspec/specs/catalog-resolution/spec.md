@@ -29,13 +29,13 @@ Mattpack SHALL expose `default`, `general`, `full`, `beta-only`, and `everything
 - **THEN** roots are discovered from the allowed stable, in-progress, and misc buckets and deprecated or out-of-scope content is excluded
 
 #### Scenario: Audited snapshot is selected
-- **WHEN** the bundled upstream commit is `abeeaf95660ba9e8b7c753eb38f441ca707a8823` and dependencies are enabled
-- **THEN** `default`, `general`, `full`, `beta-only`, and `everything` resolve to 15, 6, 27, 18, and 39 skills respectively
-- **AND** `beta-only` distinguishes its eight beta roots from its ten stable dependencies
+- **WHEN** the bundled upstream commit is `6634aff3416b6cd9cc6ac825ab68349096ff35eb` and dependencies are enabled
+- **THEN** `default`, `general`, `full`, `beta-only`, and `everything` resolve to 15, 6, 27, 19, and 39 skills respectively
+- **AND** `beta-only` distinguishes its nine beta roots from its ten stable dependencies
 
 #### Scenario: Promoted and new skills follow their buckets
 - **WHEN** a user resolves the audited snapshot's dynamic presets
-- **THEN** `full` includes `implement-spec`, `retro`, and `pr`, while `beta-only` includes `chief-of-staff` as a root and excludes the promoted skills from its roots
+- **THEN** `full` includes `implement-spec`, `retro`, and `pr`, while `beta-only` includes `ea` as a root and excludes the promoted skills from its roots
 - **AND** `everything` includes all four skills
 
 #### Scenario: Default retains its curated boundary

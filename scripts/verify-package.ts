@@ -63,8 +63,7 @@ try {
     "upstream.lock.json",
     "vendor/mattpocock-skills/LICENSE",
     "vendor/mattpocock-skills/skills/engineering/tdd/SKILL.md",
-    "vendor/mattpocock-skills/skills/engineering/wizard/template.sh",
-    "patches/wizard-empty-input.patch"
+    "vendor/mattpocock-skills/skills/engineering/wizard/template.sh"
   ]) {
     if (!files.has(required)) throw new Error("Packed artifact is missing " + required);
   }

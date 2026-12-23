@@ -3,6 +3,47 @@
 ## Unreleased
 
 - Advance the bundled `mattpocock/skills` snapshot from
+  `bbadaa631c37af594e5a05c9cefacd9956136b18` to
+  `6634aff3416b6cd9cc6ac825ab68349096ff35eb`. Mattpack still resolves the exact
+  bundled commit offline. [Upstream diff](https://github.com/mattpocock/skills/compare/bbadaa631c37af594e5a05c9cefacd9956136b18...6634aff3416b6cd9cc6ac825ab68349096ff35eb).
+- Upstream renames the beta skill `chief-of-staff` to `ea` and reframes it as an
+  executive assistant that remembers what it learns. Its procedures section still
+  reads the same four siblings by relative path, so the reviewed dependency edge
+  follows the rename: `ea -> requires: implement-spec, retro, to-spec, to-tickets`
+  replaces the `chief-of-staff` edge and `beta-only` resolves 19 skills.
+- Upstream adds the beta skill `perfect-docs`, which names no other skill, and
+  removes the misc skill `setup-pre-commit`. The stable count stays at 27 and
+  `everything` still resolves 39 skills: 27 stable, nine beta and three misc
+  skills. The curated `default` and `general` allowlists are unchanged.
+- Upstream now asks for a saved `.env` value it cannot decode again instead of
+  writing an empty value over it. That fix landed upstream, so the bundled
+  snapshot is now an unmodified copy of the pinned commit and `upstream.lock.json`
+  lists no patch. One behavior follows from that: on POSIX a `.env` file with CRLF
+  line endings is no longer decoded, and the raw text of such a value, quotes and
+  trailing carriage return included, is kept as the value. Under Git Bash on Windows
+  the carriage return never reaches the helper, so such a value still decodes there.
+- Upstream removes the orphaned `GLOSSARY-FORMAT.md` from the `teach` skill. The
+  skill itself is unchanged.
+- Advance the bundled `mattpocock/skills` snapshot from
+  `abeeaf95660ba9e8b7c753eb38f441ca707a8823` to
+  `bbadaa631c37af594e5a05c9cefacd9956136b18`. Mattpack still resolves the exact
+  bundled commit offline. [Upstream diff](https://github.com/mattpocock/skills/compare/abeeaf95660ba9e8b7c753eb38f441ca707a8823...bbadaa631c37af594e5a05c9cefacd9956136b18).
+- Upstream rewrites the beta `chief-of-staff` skill around two jobs: delegating work to
+  background subagents and remembering what it taught in a dated wiki. The `Schedules`,
+  `Subagents`, and `Strategic View` sections are gone. Its procedures section still reads
+  exactly the same four siblings by relative path, so the reviewed dependency edge
+  `chief-of-staff -> requires: implement-spec, retro, to-spec, to-tickets` stays correct and
+  the dependency catalog is unchanged. The skill's `agents/openai.yaml` short description is
+  rewritten to match the new frontmatter description.
+- Upstream asks `domain-modeling` glossary definitions to bold other glossary terms and say
+  how the two relate, and asks `to-tickets` to write the parent issue's title before its
+  reference, dropping the previous "otherwise omit this section" condition. Both are prose
+  inside vendored skills; neither names another Matt skill, so neither gains a dependency
+  edge.
+- Upstream adds four changeset files under its own `.changeset/` directory. That directory is
+  outside the vendored whitelist, so it does not reach the bundled snapshot or the npm
+  package.
+- Advance the bundled `mattpocock/skills` snapshot from
   `4ae2317ddb22b046e26455e4f9c9b3aaaf62212d` to
   `abeeaf95660ba9e8b7c753eb38f441ca707a8823`. Mattpack still resolves the exact
   bundled commit offline. [Upstream diff](https://github.com/mattpocock/skills/compare/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d...abeeaf95660ba9e8b7c753eb38f441ca707a8823).
@@ -62,6 +103,14 @@ instead of 38. The `default`, `general`, and `full` presets are unchanged.
 
 No skill was removed, renamed, or moved, and no ownership, path, or offline
 behavior changed.
+
+The latest snapshot additionally replaces the installed bytes of
+`skills/in-progress/chief-of-staff/SKILL.md`,
+`skills/in-progress/chief-of-staff/agents/openai.yaml`,
+`skills/engineering/domain-modeling/GLOSSARY-FORMAT.md`, and
+`skills/engineering/to-tickets/SKILL.md`. The vendored
+`skills/in-progress/README.md` index also changes, but it is never installed. No
+preset, dependency, ownership, or path behavior changes with it.
 
 ## 0.1.7
 

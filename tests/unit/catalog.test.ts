@@ -14,8 +14,8 @@ describe("upstream catalog and presets", () => {
     const available = new Set(catalog.skills.keys());
     assert.equal(catalog.skills.size, 39);
     assert.equal(catalog.byBucket.engineering.length + catalog.byBucket.productivity.length, 27);
-    assert.equal(catalog.byBucket["in-progress"].length, 8);
-    assert.equal(catalog.byBucket.misc.length, 4);
+    assert.equal(catalog.byBucket["in-progress"].length, 9);
+    assert.equal(catalog.byBucket.misc.length, 3);
 
     assert.equal(canonicalPreset("dev"), "default");
     assert.equal(canonicalPreset("developing"), "default");
@@ -26,8 +26,8 @@ describe("upstream catalog and presets", () => {
     assert.equal(resolveSkillSet(presetRoots("default", catalog), available, SKILL_DEPENDENCIES).skills.length, 15);
     assert.equal(resolveSkillSet(presetRoots("general", catalog), available, SKILL_DEPENDENCIES).skills.length, 6);
     assert.equal(presetRoots("full", catalog).length, 27);
-    assert.equal(presetRoots("beta-only", catalog).length, 8);
-    assert.equal(resolveSkillSet(presetRoots("beta-only", catalog), available, SKILL_DEPENDENCIES).skills.length, 18);
+    assert.equal(presetRoots("beta-only", catalog).length, 9);
+    assert.equal(resolveSkillSet(presetRoots("beta-only", catalog), available, SKILL_DEPENDENCIES).skills.length, 19);
     assert.equal(presetRoots("everything", catalog).length, 39);
     assert.equal(presetRoots("default", catalog).includes("resolving-merge-conflicts"), false);
     assert.equal(presetRoots("default", catalog).length, 12);
@@ -40,11 +40,12 @@ describe("upstream catalog and presets", () => {
       assert.equal(presetRoots("default", catalog).includes(promoted), false);
       assert.equal(presetRoots("general", catalog).includes(promoted), false);
     }
-    assert.equal(presetRoots("beta-only", catalog).includes("chief-of-staff"), true);
-    assert.equal(presetRoots("full", catalog).includes("chief-of-staff"), false);
-    assert.equal(presetRoots("everything", catalog).includes("chief-of-staff"), true);
-    assert.equal(presetRoots("default", catalog).includes("chief-of-staff"), false);
-    assert.equal(presetRoots("general", catalog).includes("chief-of-staff"), false);
+    assert.equal(presetRoots("beta-only", catalog).includes("ea"), true);
+    assert.equal(presetRoots("full", catalog).includes("ea"), false);
+    assert.equal(presetRoots("everything", catalog).includes("ea"), true);
+    assert.equal(presetRoots("default", catalog).includes("ea"), false);
+    assert.equal(presetRoots("general", catalog).includes("ea"), false);
+    assert.equal(presetRoots("everything", catalog).includes("setup-pre-commit"), false);
   });
 
   it("exposes descriptions and derives preset relationships", async () => {
@@ -61,7 +62,7 @@ describe("upstream catalog and presets", () => {
     assert.equal(teach?.relations.find((item) => item.preset === "everything")?.relation, "root");
   });
 
-  it("resolves the procedures chief-of-staff reads from sibling skills", async () => {
+  it("resolves the procedures ea reads from sibling skills", async () => {
     const catalog = await loadUpstreamCatalog(fileURLToPath(new URL("../../../", import.meta.url)));
     const available = new Set(catalog.skills.keys());
     const resolved = resolveSkillSet(presetRoots("beta-only", catalog), available, SKILL_DEPENDENCIES);
@@ -71,8 +72,8 @@ describe("upstream catalog and presets", () => {
     }
 
     const additions = new Map(resolved.dependencies.map((item) => [item.name, item]));
-    assert.equal(additions.get("retro")?.chain.join(" -> "), "chief-of-staff -> retro");
-    assert.equal(additions.get("writing-for-agents")?.chain.join(" -> "), "chief-of-staff -> retro -> writing-for-agents");
-    assert.equal(additions.get("tdd")?.chain.join(" -> "), "chief-of-staff -> implement-spec -> tdd");
+    assert.equal(additions.get("retro")?.chain.join(" -> "), "ea -> retro");
+    assert.equal(additions.get("writing-for-agents")?.chain.join(" -> "), "ea -> retro -> writing-for-agents");
+    assert.equal(additions.get("tdd")?.chain.join(" -> "), "ea -> implement-spec -> tdd");
   });
 });

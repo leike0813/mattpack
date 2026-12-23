@@ -91,7 +91,7 @@ Prioritize Claude Code, Codex/shared `.agents`, OpenCode, Pi, and Oh My Pi in th
 |---|---|
 | Product invariants | `AGENTS.md` |
 | Upstream repository, commit, and authorized patch paths | `upstream.lock.json` |
-| Authorized upstream patch contents | Paths listed by `upstream.lock.json`, currently `patches/wizard-empty-input.patch` |
+| Authorized upstream patch contents | Paths listed by `upstream.lock.json`, currently none |
 | Generated bundled snapshot bytes | `vendor/mattpocock-skills/` |
 | Preset roots and aliases | `src/catalog/presets.ts` |
 | Cross-skill dependencies | `src/catalog/dependencies.ts` |
@@ -159,10 +159,10 @@ The current `upstream.lock.json` snapshot is:
   "upstreams": {
     "mattpocock/skills": {
       "repository": "https://github.com/mattpocock/skills.git",
-      "commit": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+      "commit": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
       "vendorPath": "vendor/mattpocock-skills",
       "license": "MIT",
-      "patches": ["patches/wizard-empty-input.patch"]
+      "patches": []
     }
   }
 }
@@ -170,10 +170,10 @@ The current `upstream.lock.json` snapshot is:
 
 Rules:
 
-- Use the full 40-character commit SHA as the upstream source identity; the bundled snapshot also includes the listed patches.
+- Use the full 40-character commit SHA as the upstream source identity; the bundled snapshot is an unmodified copy of that commit.
 - Never use a branch, tag, abbreviated SHA, date, or `latest` in the lock.
 - Vendor the selected commit into the npm package; do not clone or fetch it at consumer runtime.
-- Copy upstream files byte-for-byte except for explicitly listed patches. The current authorized patch is `patches/wizard-empty-input.patch`; maintenance automation must not add patches or broaden their scope on its own.
+- Copy upstream files byte-for-byte. No upstream patch is currently authorized: upstream ships the wizard `.env` fix itself, so the bundled snapshot matches the pinned commit byte for byte. Maintenance automation must not add patches or broaden their scope on its own.
 - `sync:upstream` applies each listed patch, in lock order, to a temporary checkout of the exact commit using `git apply --check` before `git apply`, then validates and atomically installs the staged vendor snapshot. Consumer commands copy these bundled bytes and do not apply patches.
 - Never execute upstream scripts during synchronization. The explicitly authorized wizard helper behavior test may run in isolation with synthetic `.env` data and temporary files; do not run wizard stages or other upstream scripts, and do not use a browser, service, or real credentials.
 - Do not hand-edit `vendor/mattpocock-skills/`.
@@ -323,7 +323,7 @@ Alias: `in-progress`.
 
 Purpose: all roots under `skills/in-progress/*/SKILL.md`, plus required stable dependencies and setup companions.
 
-Expected beta root count at the current pin: **8**. With dependencies enabled, the resolved count is **18**.
+Expected beta root count at the current pin: **9**. With dependencies enabled, the resolved count is **19**.
 
 `beta-only` means “only beta roots,” not “forbid stable dependencies.” Human and JSON output must distinguish the beta roots from stable additions.
 
@@ -388,7 +388,7 @@ setup-ts-deep-modules            -> requires: codebase-design
 implement-spec                   -> requires: tdd, code-review
                                   setup: setup-matt-pocock-skills
 retro                            -> requires: writing-for-agents
-chief-of-staff                   -> requires: implement-spec, retro, to-spec, to-tickets
+ea                               -> requires: implement-spec, retro, to-spec, to-tickets
 ```
 
 Dependency resolution must be recursive, deterministic, deduplicated, cycle-checked, and explainable. Preserve a reason chain for each added skill and fail before writing if any node is missing.
