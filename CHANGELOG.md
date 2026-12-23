@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0
 
 - Advance the bundled `mattpocock/skills` snapshot from
   `bbadaa631c37af594e5a05c9cefacd9956136b18` to
