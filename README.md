@@ -33,7 +33,7 @@ npx @leike0813/mattpack@0.1.7 init --tools codex
 | `default` | `developing`<br>`dev` | Curated day-to-day software development | 12 | `codebase-design (requires)`<br>`domain-modeling (requires)`<br>`grilling (requires)` | 15 |
 | `general` | — | Lightweight general planning and agent workflow support | 5 | `grilling (requires)` | 6 |
 | `full` | — | All promoted stable skills | 27 | — | 27 |
-| `beta-only` | `in-progress` | All beta roots plus required stable dependencies | 8 | `code-review (requires)`<br>`codebase-design (requires)`<br>`grilling (requires)`<br>`implement-spec (requires)`<br>`retro (requires)`<br>`setup-matt-pocock-skills (setupCompanion)`<br>`tdd (requires)`<br>`to-spec (requires)`<br>`to-tickets (requires)`<br>`writing-for-agents (requires)` | 18 |
+| `beta-only` | `in-progress` | All beta roots plus required stable dependencies | 9 | `code-review (requires)`<br>`codebase-design (requires)`<br>`grilling (requires)`<br>`implement-spec (requires)`<br>`retro (requires)`<br>`setup-matt-pocock-skills (setupCompanion)`<br>`tdd (requires)`<br>`to-spec (requires)`<br>`to-tickets (requires)`<br>`writing-for-agents (requires)` | 19 |
 | `everything` | `beta`<br>`experimental` | All promoted, in-progress, and misc skills | 39 | — | 39 |
 
 A preset selects roots. Add individual roots with `--skills <comma-separated ids>` or the interactive skill catalog. Mattpack recursively adds declared `requires` and `setupCompanion` skills, reports why each was added, deduplicates the result, and rejects missing nodes or cycles. `beta-only` has beta roots but may add stable dependencies. Use `--no-deps` only when you accept a potentially unusable installation.
@@ -132,7 +132,7 @@ Writes are staged, checked again immediately before replacement, rolled back on 
 
 ## Upgrading from the previous snapshot
 
-Upgrade the Mattpack package, then preview `mattpack update --dry-run`. Upstream promoted `implement-spec` and `retro` to stable, added stable `pr` and beta `chief-of-staff`, and removed `resolving-merge-conflicts`. New skills follow dynamic presets; `default` only drops the removed skill and `general` is unchanged. To keep the promoted skills in `beta-only`, add them explicitly with `mattpack init beta-only --tools <your-tools> --skills implement-spec,retro --yes`.
+Upgrade the Mattpack package, then preview `mattpack update --dry-run`. Upstream promoted `implement-spec` and `retro` to stable, added stable `pr` and beta `chief-of-staff`, and removed `resolving-merge-conflicts`. The current snapshot then renamed the beta skill `chief-of-staff` to `ea`, added the beta skill `perfect-docs`, and removed the misc skill `setup-pre-commit`. New skills follow dynamic presets; `default` only drops the removed skill and `general` is unchanged. To keep the promoted skills in `beta-only`, add them explicitly with `mattpack init beta-only --tools <your-tools> --skills implement-spec,retro --yes`. A stored selection of `chief-of-staff` or `setup-pre-commit` is rejected before any write, so rename the first to `ea` and drop the second before retrying `update`.
 
 If `.mattpack/config.json` lists `resolving-merge-conflicts` in `additionalSkills`, remove that entry before retrying `update` or interactive `init`. Both validate stored roots and return `UNKNOWN_SKILL` before writes; preserve the other selections and configuration.
 
@@ -140,9 +140,7 @@ The skills now use `GLOSSARY.md` and `GLOSSARY-MAP.md`. Rename existing `CONTEXT
 
 ## Bundled provenance
 
-This release bundles `mattpocock/skills` commit `bbadaa631c37af594e5a05c9cefacd9956136b18` under the MIT license. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Complete skill directories are installed from the generated bundled snapshot; consumer commands do not execute upstream scripts.
-
-The snapshot includes reviewed Mattpack patches recorded in `upstream.lock.json`: `patches/wizard-empty-input.patch`. The wizard template rejects empty input when an existing value cannot be decoded safely. Existing generated scripts and `.env` files are not rewritten; regenerate the script to receive the fix.
+This release bundles `mattpocock/skills` commit `6634aff3416b6cd9cc6ac825ab68349096ff35eb` under the MIT license. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Complete skill directories are installed from the generated bundled snapshot; consumer commands do not execute upstream scripts.
 
 [OpenSpec](https://github.com/Fission-AI/OpenSpec) is pinned under `references/OpenSpec` as a development-only design reference. It is not a runtime dependency and is excluded from the npm package.
 

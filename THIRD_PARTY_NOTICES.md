@@ -3,13 +3,11 @@
 ## mattpocock/skills
 
 Mattpack bundles files from `mattpocock/skills` at commit
-`bbadaa631c37af594e5a05c9cefacd9956136b18`.
+`6634aff3416b6cd9cc6ac825ab68349096ff35eb`.
 
-The bundled `wizard` template includes the Mattpack-authorized fix in
-`patches/wizard-empty-input.patch`; this generated template is not an unmodified
-copy of the template at that upstream commit. Mattpack applies the listed patch
-while synchronizing the pinned snapshot. Consumer commands use the resulting
-bundled files directly.
+The bundled snapshot is an unmodified copy of that upstream commit. Mattpack
+applies no patch of its own while synchronizing the pinned snapshot, and
+consumer commands use the bundled files directly.
 
 Copyright (c) 2026 Matt Pocock. Licensed under the MIT License. The complete
 license text is included at `vendor/mattpocock-skills/LICENSE`.

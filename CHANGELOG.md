@@ -3,6 +3,27 @@
 ## Unreleased
 
 - Advance the bundled `mattpocock/skills` snapshot from
+  `bbadaa631c37af594e5a05c9cefacd9956136b18` to
+  `6634aff3416b6cd9cc6ac825ab68349096ff35eb`. Mattpack still resolves the exact
+  bundled commit offline. [Upstream diff](https://github.com/mattpocock/skills/compare/bbadaa631c37af594e5a05c9cefacd9956136b18...6634aff3416b6cd9cc6ac825ab68349096ff35eb).
+- Upstream renames the beta skill `chief-of-staff` to `ea` and reframes it as an
+  executive assistant that remembers what it learns. Its procedures section still
+  reads the same four siblings by relative path, so the reviewed dependency edge
+  follows the rename: `ea -> requires: implement-spec, retro, to-spec, to-tickets`
+  replaces the `chief-of-staff` edge and `beta-only` resolves 19 skills.
+- Upstream adds the beta skill `perfect-docs`, which names no other skill, and
+  removes the misc skill `setup-pre-commit`. The stable count stays at 27 and
+  `everything` still resolves 39 skills: 27 stable, nine beta and three misc
+  skills. The curated `default` and `general` allowlists are unchanged.
+- Upstream now asks for a saved `.env` value it cannot decode again instead of
+  writing an empty value over it. That fix landed upstream, so the bundled
+  snapshot is now an unmodified copy of the pinned commit and `upstream.lock.json`
+  lists no patch. One behavior follows from that: a `.env` file with CRLF line
+  endings is no longer decoded, and the raw text of such a value, quotes and
+  trailing carriage return included, is kept as the value.
+- Upstream removes the orphaned `GLOSSARY-FORMAT.md` from the `teach` skill. The
+  skill itself is unchanged.
+- Advance the bundled `mattpocock/skills` snapshot from
   `abeeaf95660ba9e8b7c753eb38f441ca707a8823` to
   `bbadaa631c37af594e5a05c9cefacd9956136b18`. Mattpack still resolves the exact
   bundled commit offline. [Upstream diff](https://github.com/mattpocock/skills/compare/abeeaf95660ba9e8b7c753eb38f441ca707a8823...bbadaa631c37af594e5a05c9cefacd9956136b18).
